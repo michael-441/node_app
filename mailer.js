@@ -3,7 +3,10 @@ const mailTemplate = require('./mailTemplate');
 
 // Create a transporter object using SMTP transport
 const transporter = nodemailer.createTransport({
-    service: 'gmail', 
+    host: 'smtp.gmail.com',
+    port: 587, // Use 587 for TLS
+    secure: false, // true for 465, false for 587
+    requireTLS: true,
     auth: {
         user: 'michael441lewis@gmail.com',
         pass: 'aqopwmyzjwwgodiq',
